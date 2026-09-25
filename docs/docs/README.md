@@ -6,9 +6,6 @@ Hi I'm spackbot! 👋  I can help you with [spack](https://github.com/spack/spac
 - [Ask Spackbot for Help](#help)
 - [Run Pipelines](#pipelines)
 - [Style](#style)
-- [Labels](#labels)
-- [Maintainers](#maintainers)
-- [Packages](#packages)
 
 ## Quick Start
 
@@ -48,19 +45,5 @@ I'm a hard working robot, so I'll also be helping on the following things withou
 
 If your style checks fail (meaning import order, linting, etc.) I'll give you a heads up, and give you a command to run to fix them automatically. If you have write access you can then ask me to fix the style for you.
 
-### Labels
-
-Don't you love GitHub labels? I do! Whenever you open a pull request, I'll take a peek at what changes you've made and add the appropriate labels. I'm just trying to help the maintainers out!
-
-### Maintainers
-
-Are you opening a pull request for a package? I'll help to find and ping maintainers for it! And if there aren't any, I'll start a discussion to figure out who might be able to do it.
-
 And I just might have some other commands and jokes up my sleeve! Want to learn more? Browse the links on the left navigation, or
 <a href="https://github.com/spack/spackbot" target="_blank">ask me a question</a>. Thanks for stopping by! 😉
-
-### Packages
-
-It's often easier (and faster!) to review pull requests when they are opened for single packages.
-Toward this aim, if Spackbot sees that you've opened a pull request that is changing multiple packages,
-he will suggest to open a different pull request for each package.

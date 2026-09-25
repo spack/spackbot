@@ -114,6 +114,11 @@ async def add_comments(event, gh, *args, session, **kwargs):
                 f'Ignoring request, "{event_project}" does not have pipelines enabled.'
             )
 
+    # @spackbot <anything else> at the start of a comment
+    elif re.match(rf"\s*{helpers.botname}(?![\w-])", comment, re.IGNORECASE):
+        logger.info(f"Responding to unknown command {comment}...")
+        message = comments.unknown_command_message
+
     if message:
         await gh.post(event.data["issue"]["comments_url"], {}, data={"body": message})
 
