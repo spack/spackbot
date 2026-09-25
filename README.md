@@ -5,12 +5,13 @@
 This is a GitHub bot for the [Spack](https://github.com/spack/spack)
 project. It automates various workflow tasks and handles jobs like:
 
-* Notifying maintainers about relevant pull requests;
-* Adding maintainers as reviewers if they are in the
-  [maintainers team](https://github.com/orgs/spack/teams/maintainers) in the
-  [Spack organization](https://github.com/spack);
-* Inviting new maintainers to the maintainers team; and
-* Automatically labeling pull requests based on modified files.
+* Checking and fixing style on pull requests;
+* Running and re-running GitLab CI pipelines; and
+* Cleaning up GitLab branches and mirrors when pull requests are closed.
+
+Labeling pull requests and requesting reviews from package maintainers are
+handled by the `triage` GitHub Actions workflow in
+[spack-packages](https://github.com/spack/spack-packages), not by spackbot.
 
 This list could easily expand in the future.
 
