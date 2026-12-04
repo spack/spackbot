@@ -148,10 +148,10 @@ async def run_pipeline_task(event):
     job = get_current_job()
     token = job.meta["token"]
     rebuild_everything = job.meta.get("rebuild_everything")
-    event_project = event.data["repository"]["name"]
 
     async with aiohttp.ClientSession() as session:
         gh = gh_aiohttp.GitHubAPI(session, REQUESTER, oauth_token=token)
+        event_project = await helpers.get_root_repo_name(gh, event.data["repository"])
 
         comments_url = event.data["issue"]["comments_url"]
 
@@ -315,7 +315,7 @@ async def fix_style_task(event):
         # We need to use the git url with ssh
         remote_branch = pr["head"]["ref"]
         local_branch = "spackbot-style-check-working-branch"
-        repo_name = pr["head"]["repo"]["name"]
+        repo_name = await helpers.get_root_repo_name(gh, pr["head"]["repo"])
         ssh_url = pr["head"]["repo"]["ssh_url"]
         fork_url = pr["head"]["repo"]["ssh_url"]
 
