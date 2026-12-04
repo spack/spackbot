@@ -98,6 +98,49 @@ logger = get_logger(__name__)
 logger.info(f"bot name is {botname}")
 
 
+#: Cache of repository full_name -> root (non-fork) repository name
+__root_repo_names: Dict[str, str] = {}
+
+
+async def get_root_repo_name(gh, repository):
+    """
+    Return the name of the root repository of a fork network.
+
+    Forks may be renamed (e.g. "user/my-spack" forked from "spack/spack"), so
+    the repository name in a webhook payload cannot be used directly to look up
+    a project in ``PROJECTS``. Walk the ``parent`` links of the GitHub
+    repository API until reaching a repository that is not a fork.
+
+    Arguments:
+        gh: GitHubAPI object used to query repository metadata
+        repository (dict): repository object from a webhook or API payload;
+            must contain at least ``name``, ``full_name``, ``fork`` and ``url``
+
+    Returns: name of the root repository (e.g. "spack" or "spack-packages")
+    """
+    if not repository.get("fork"):
+        return repository["name"]
+
+    full_name = repository["full_name"]
+    if full_name in __root_repo_names:
+        return __root_repo_names[full_name]
+
+    repo = await gh.getitem(repository["url"])
+    visited = {repo["full_name"]}
+    while repo.get("fork") and repo.get("parent"):
+        parent_url = repo["parent"]["url"]
+        repo = await gh.getitem(parent_url)
+        if repo["full_name"] in visited:
+            # Should never happen, but don't loop forever on bad data
+            break
+        visited.add(repo["full_name"])
+
+    root_name = repo["name"]
+    logger.debug(f"Resolved fork {full_name} to root repository {repo['full_name']}")
+    __root_repo_names[full_name] = root_name
+    return root_name
+
+
 async def list_packages():
     """
     Get a list of package names

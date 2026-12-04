@@ -72,7 +72,7 @@ async def add_comments(event, gh, *args, session, **kwargs):
 
     # Respond with appropriate messages
     comment = event.data["comment"]["body"]
-    event_project = event.data["repository"]["name"]
+    event_project = await helpers.get_root_repo_name(gh, event.data["repository"])
 
     # @spackbot hello
     message = None
@@ -123,7 +123,7 @@ async def on_closed_pull_request(event, gh, *args, session, **kwargs):
     """
     Respond to the pull request closed
     """
-    event_project = event.data["repository"]["name"]
+    event_project = await helpers.get_root_repo_name(gh, event.data["repository"])
     if not (event_project == "spack-packages" or event_project == "spack"):
         return
 
